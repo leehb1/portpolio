@@ -121,34 +121,25 @@ def activity_list(profile, offline):
     return sorted(entries, key=lambda item: item["date"], reverse=True)
 
 
-def tag_list(tags):
-    return "".join(f"<li>{escape(tag)}</li>" for tag in tags)
-
-
-def activity_card(item):
+def activity_row(item):
     title = escape(item["title"])
     identifier = escape(item["id"])
     category = escape(item["category"])
     day = item["date"]
     date_html = f'<time datetime="{day}">{day.replace("-", ".")}</time>' if day else ""
-    tags = f'<ul class="tags">{tag_list(item["tags"])}</ul>' if item["tags"] else ""
-    source = ""
     if item["url"]:
-        link_text = "저장소" if item["url"].startswith("https://github.com/") else "활동 링크"
-        source = f'<a class="activity-source" href="{escape(item["url"])}" aria-label="{title} {link_text}">{link_text}</a>'
+        title = f'<a href="{escape(item["url"])}">{title}</a>'
+    text = f"{item['title']} {item['summary']}".casefold()
+    tags = ", ".join(escape(tag) for tag in item["tags"] if tag.casefold() not in text)
+    tags_html = f'<p class="activity-tags">{tags}</p>' if tags else ""
     return f"""
       <li class="activity" id="{identifier}" data-category="{category}">
-        <div class="activity-meta"><strong>{category}</strong>{date_html}</div>
-        <div><h3>{title}</h3><p>{escape(item["summary"])}</p>{tags}</div>
-        {source}
+        <div class="activity-meta">{date_html}<span>{category}</span></div>
+        <div><h3>{title}</h3><p>{escape(item["summary"])}</p>{tags_html}</div>
       </li>"""
 
 
 def make_site(profile, entries):
-    selected = next((item for item in entries if item.get("featured")), entries[0] if entries else None)
-    selected = selected or {
-        "title": "활동 기록", "date": "", "category": "", "id": "activities"
-    }
     category_filter = [
         f'<button type="button" data-category="" aria-pressed="true">전체</button>'
     ]
@@ -160,21 +151,14 @@ def make_site(profile, entries):
         "CSS": (ROOT / "site" / "style.css").read_text(encoding="utf-8"),
         "JS": (ROOT / "site" / "filter.js").read_text(encoding="utf-8"),
         "NAME": escape(profile["name"]),
-        "HERO_NOTE": escape(profile.get("heroNote", profile["about"])),
         "DESCRIPTION": escape(profile["about"]),
         "GITHUB": f"https://github.com/{profile['github']}",
         "LINKEDIN": f'<a href="{escape(profile["linkedin"])}">LinkedIn</a>' if profile["linkedin"] else "",
         "IDENTITY": f"@{profile['github']}",
-        "TAGLINE": "".join(f"<span>{escape(line)}</span>" for line in profile["tagline"].splitlines()),
-        "HEADLINE": escape(profile["headline"]),
-        "INTERESTS": tag_list(profile["interests"]),
-        "FEATURE_DATE": selected["date"].replace("-", "."),
-        "FEATURE_TITLE": escape(selected["title"]),
-        "FEATURE_CATEGORY": escape(selected["category"]),
-        "FEATURE_LINK": f'#{escape(selected["id"])}',
         "COUNT": str(len(entries)),
         "FILTERS": "".join(category_filter),
-        "ACTIVITIES": "".join(map(activity_card, entries)) or "<li>공개한 활동을 이곳에 기록합니다.</li>",
+        "ACTIVITIES": "".join(map(activity_row, entries))
+        or '<li class="activity-empty">아직 등록한 활동이 없습니다.</li>',
     }
     template = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     return re.sub(r"@@([A-Z_]+)@@", lambda match: website[match[1]], template)

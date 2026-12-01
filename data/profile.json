@@ -2,20 +2,13 @@
   "name": "onestar",
   "github": "leehb1",
   "linkedin": "https://www.linkedin.com/in/%ED%95%9C%EB%B3%84-%EC%9D%B4-5444b0453/",
-  "tagline": "배운 것을 코드로,\n코드를 기록으로.",
-  "heroNote": "C++ 학습과 개인 프로젝트의 과정을 기록합니다.",
-  "headline": "C++ 학습 기록 · GitHub 포트폴리오",
-  "about": "GitHub에 C++ 학습 코드를 기록하고 있습니다. 이 포트폴리오에는 공개한 프로젝트와 학습 활동을 모았습니다.",
-  "interests": [
-    "C++",
-    "프로그래밍 학습",
-    "포트폴리오 자동화"
-  ],
+  "headline": "C++ 학습 기록과 개인 프로젝트",
+  "about": "C++ 공부 기록과 개인 프로젝트를 올립니다.",
   "githubProjects": {
     "study": {
       "title": "C++ 학습 기록",
       "category": "학습",
-      "summary": "C++ 학습 코드 program.cpp를 저장한 공개 저장소입니다.",
+      "summary": "C++에서 cout으로 Hello World를 출력한 예제입니다.",
       "tags": [
         "C++"
       ]
