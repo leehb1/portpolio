@@ -1,0 +1,11 @@
+[
+  {
+    "id": "portfolio-automation",
+    "title": "포트폴리오 자동화",
+    "category": "프로젝트",
+    "date": "2026-12-01",
+    "summary": "활동 기록을 모아 웹사이트, 자기소개 PPT, LinkedIn 글 초안을 자동으로 생성합니다.",
+    "tags": ["GitHub Pages", "GitHub Actions"],
+    "featured": true
+  }
+]
