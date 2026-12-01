@@ -2,17 +2,8 @@
   "name": "onestar",
   "github": "leehb1",
   "linkedin": "https://www.linkedin.com/in/%ED%95%9C%EB%B3%84-%EC%9D%B4-5444b0453/",
-  "headline": "C++ 학습 기록과 개인 프로젝트",
-  "about": "C++ 공부 기록과 개인 프로젝트를 올립니다.",
-  "githubProjects": {
-    "study": {
-      "title": "C++ 학습 기록",
-      "category": "학습",
-      "summary": "C++에서 cout으로 Hello World를 출력한 예제입니다.",
-      "tags": [
-        "C++"
-      ]
-    }
-  },
+  "headline": "개인 프로젝트와 학습 기록",
+  "about": "개인 프로젝트와 공부 기록을 올립니다.",
+  "githubProjects": {},
   "githubPagesRepository": "portpolio"
 }

@@ -13,7 +13,7 @@ GitHub Pages 사이트, 자기소개 PPT, LinkedIn용 문구가 하나의 활동
 
 ## 새 활동을 추가하기
 
-- **GitHub 프로젝트**는 내 공개 저장소의 **About → Topics**에 `portfolio`를 추가합니다. 포크, 보관 처리된 저장소, 포트폴리오 사이트 저장소는 수집 대상에서 제외됩니다. `study`는 소개 문구를 지정한 초기 공개 저장소입니다.
+- **GitHub 프로젝트**는 내 공개 저장소의 **About → Topics**에 `portfolio`를 추가합니다. 포크, 보관 처리된 저장소, 포트폴리오 사이트 저장소는 수집 대상에서 제외됩니다.
 - **수업, 대회, 자격증 등**은 `data/activities.json` 배열에 아래 형식으로 항목 하나를 추가해 커밋합니다. `id`는 각 활동마다 다르게 입력하고, `url`은 공개할 HTTPS 주소가 있을 때만 넣습니다.
 - **이름, 소개, 관심 분야, LinkedIn 주소**는 `data/profile.json`에서 수정합니다. `linkedin`에 공개 프로필 주소를 넣으면 사이트와 PPT에 링크가 표시됩니다. `githubPagesRepository`는 배포할 저장소 이름입니다.
 
@@ -24,7 +24,7 @@ GitHub Pages 사이트, 자기소개 PPT, LinkedIn용 문구가 하나의 활동
   "category": "학습",
   "date": "2026-12-01",
   "summary": "무엇을 했고 어떤 결과를 얻었는지 한두 문장으로 작성합니다.",
-  "tags": ["C++"]
+  "tags": ["발표"]
 }
 ```
 

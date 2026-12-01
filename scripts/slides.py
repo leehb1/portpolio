@@ -134,36 +134,24 @@ def make_presentation(profile, activities, destination):
     deck.slide_width, deck.slide_height = px(WIDTH), px(HEIGHT)
     set_hyperlink_color(deck)
     deck.core_properties.title = f"{profile['name']} 자기소개"
-    deck.core_properties.subject = "C++ 학습과 개인 포트폴리오"
+    deck.core_properties.subject = "개인 포트폴리오와 활동 기록"
     deck.core_properties.author = profile["name"]
     site = profile["site"]
     owner = profile["github"]
     github = f"https://github.com/{owner}"
-    study = f"{github}/study/blob/main/program.cpp"
 
     # Profile cover, following the hierarchy of the user's presentation reference.
     slide = slide_page(deck)
     textbox(slide, "라벨 분류", MARGIN, 242, 1300, "자기소개", 39, GRAY, bold=True)
     textbox(slide, "제목", MARGIN, 318, 1520, shorten(profile["name"], 22), 156, ACCENT, bold=True)
-    textbox(slide, "받침", MARGIN, 573, 1390, "C++ 학습과 포트폴리오", 60, bold=False)
+    textbox(slide, "받침", MARGIN, 573, 1390, "개인 프로젝트와 활동 기록", 60, bold=False)
     textbox(slide, "발표자", MARGIN, 691, 1390, f"@{owner}", 37, GRAY)
     write_notes(slide, [
         f"안녕하세요. GitHub에서 {profile['name']}라는 이름을 사용하고 있습니다.",
-        "공개한 C++ 학습 코드와 개인 포트폴리오를 소개하고, 새 활동을 남길 때 사이트와 발표자료를 함께 갱신하는 방법을 보여드리겠습니다.",
+        "개인 포트폴리오를 소개하고, 새 활동을 남길 때 사이트와 발표자료를 함께 갱신하는 방법을 보여드리겠습니다.",
     ], [github])
 
-    # Code evidence, in the image-and-text split used in the user's deck archive.
-    slide = slide_page(deck, 2, "C++ 학습 기록", right_image=True)
-    textbox(slide, "핵심", MARGIN, 403, 625, "Hello World", CORE, ACCENT, bold=True)
-    textbox(slide, "받침", MARGIN, 520, 600, "study 저장소", BODY, GRAY)
-    left, bottom = insert_picture(slide, "study-code.png", "공개 program.cpp 예제", 770, 245, 1030, 650)
-    textbox(slide, "캡션", left, bottom + 15, 850, "program.cpp 소스 보기", SMALL, ACCENT, link=study)
-    write_notes(slide, [
-        "study는 공개 GitHub 저장소입니다. 화면에 보이는 program.cpp는 C++ 표준 출력 예제입니다.",
-        "코드에서 cout에 문자열을 넘겨 Hello World를 출력합니다. 이런 공개 학습 기록을 나중에도 쉽게 찾아볼 수 있도록 포트폴리오에 모았습니다.",
-    ], [study], [f"공개 program.cpp에서 가져온 코드 화면. {study}"])
-
-    slide = slide_page(deck, 3, "개인 포트폴리오", right_image=True)
+    slide = slide_page(deck, 2, "개인 포트폴리오", right_image=True)
     textbox(slide, "핵심", MARGIN, 396, 580, "공개 활동 모음", CORE, ACCENT, bold=True)
     for index, item in enumerate(activities[:2]):
         target = item["url"] or f"{site}#{item['id']}"
@@ -179,7 +167,7 @@ def make_presentation(profile, activities, destination):
        pictures=["이 과제에서 만든 포트폴리오의 로컬 미리보기 화면"])
 
     # The short transition replaces repeated diagram cards with one statement.
-    slide = slide_page(deck, 4, "활동 자동 갱신")
+    slide = slide_page(deck, 3, "활동 자동 갱신")
     textbox(slide, "핵심", MARGIN, 347, 1390, "활동 한 번 기록", CORE, ACCENT, bold=True)
     textbox(slide, "받침", MARGIN, 472, 1390, "웹사이트와 PPT 갱신", BODY, GRAY)
     textbox(slide, "받침", MARGIN, 584, 1390, "LinkedIn 초안 생성", BODY, GRAY)
@@ -192,7 +180,7 @@ def make_presentation(profile, activities, destination):
         "https://docs.github.com/en/rest/repos/repos#list-repositories-for-a-user",
     ])
 
-    slide = slide_page(deck, 5, "공개 프로필")
+    slide = slide_page(deck, 4, "공개 프로필")
     site_label = urlsplit(site).netloc + urlsplit(site).path.rstrip("/")
     links = [("GitHub", f"@{owner}", github), ("포트폴리오", site_label, site)]
     if profile.get("linkedin"):
@@ -204,7 +192,7 @@ def make_presentation(profile, activities, destination):
         textbox(slide, "라벨 주소", 665, y + (18 if index == 0 else 12), 1100,
                 shorten(label, 57), 40, ACCENT, link=target)
     write_notes(slide, [
-        "GitHub에서 공개 학습 코드를 볼 수 있습니다.",
+        "GitHub에서 공개 프로젝트를 볼 수 있습니다.",
         *(["링크를 누르면 LinkedIn 프로필도 열 수 있습니다."] if profile.get("linkedin") else []),
         "포트폴리오 링크는 과제에 사용한 GitHub Pages 주소입니다. 첫 배포가 완료되면 이 주소에서 최신 공개 활동과 자기소개 PPT를 확인할 수 있습니다.",
     ], [github, site, profile.get("linkedin")])
