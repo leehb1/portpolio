@@ -71,7 +71,6 @@ h2 { font-size: 1.3rem; font-weight: 750; letter-spacing: -.035em; }
 .activity h3 { font-size: 1.04rem; font-weight: 750; letter-spacing: -.025em; overflow-wrap: anywhere; }
 .activity p { color: var(--muted); margin-top: .21rem; word-break: keep-all; overflow-wrap: anywhere; }
 .activity p.activity-tags { margin-top: .32rem; font-size: .875rem; }
-.activity-empty { padding-block: 1.15rem; color: var(--muted); }
 
 @media (max-width: 36rem) {
   .page { width: calc(100% - 2.25rem); }

@@ -1,14 +1,1 @@
-[
-  {
-    "id": "portfolio-automation",
-    "title": "포트폴리오 자동화",
-    "category": "프로젝트",
-    "date": "2026-12-01",
-    "summary": "GitHub에 올린 활동을 모아 이 사이트와 자기소개 PPT를 갱신합니다.",
-    "tags": [
-      "GitHub Pages",
-      "GitHub Actions"
-    ],
-    "url": "https://github.com/leehb1/portpolio"
-  }
-]
+[]

@@ -155,10 +155,10 @@ def make_site(profile, entries):
         "GITHUB": f"https://github.com/{profile['github']}",
         "LINKEDIN": f'<a href="{escape(profile["linkedin"])}">LinkedIn</a>' if profile["linkedin"] else "",
         "IDENTITY": f"@{profile['github']}",
+        "ACTIVITY_VISIBILITY": "" if entries else " hidden",
         "COUNT": str(len(entries)),
         "FILTERS": "".join(category_filter),
-        "ACTIVITIES": "".join(map(activity_row, entries))
-        or '<li class="activity-empty">아직 등록한 활동이 없습니다.</li>',
+        "ACTIVITIES": "".join(map(activity_row, entries)),
     }
     template = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     return re.sub(r"@@([A-Z_]+)@@", lambda match: website[match[1]], template)
@@ -177,8 +177,9 @@ def make_linkedin_copy(profile, entries):
         f"소개\n{profile['about']}\n\n포트폴리오: {site}\nGitHub: https://github.com/{profile['github']}",
         f"프로젝트 항목\n이름: 개인 포트폴리오\n"
         f"설명: 학습 기록과 공개 프로젝트를 확인할 수 있습니다.\n링크: {site}",
-        "활동 게시글 초안\n\n" + "\n\n────────────\n\n".join(posts),
     ]
+    if posts:
+        sections.append("활동 게시글 초안\n\n" + "\n\n────────────\n\n".join(posts))
     return "\n\n━━━━━━━━━━━━\n\n".join(sections) + "\n"
 
 
